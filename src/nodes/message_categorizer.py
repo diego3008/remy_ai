@@ -1,0 +1,51 @@
+
+
+from langchain_openai import ChatOpenAI
+
+from src.helpers import helpers
+from src.prompts import MESSAGE_CATEGORIZER_PROMPT
+from src.state import MainState
+from langchain_core.prompts import PromptTemplate
+
+from src.structured_outputs import CategorizerMessageOutput
+
+
+def message_categorizer_node(state: MainState):
+
+    body = state.get("current_message", "")
+    if not body:
+        
+        state["current_message"] = "No message"
+        return state
+
+    body = state["current_message"]
+
+    if not body:
+        state["message_category"] = "no message"
+        return state
+
+    history = helpers["build_recent_history"](
+        state["messages"], state.get("conversation_summary")
+    )
+
+    result = message_categorizer().invoke(
+        {"message": body, "history": history}
+    )
+
+    category = result.category.value
+    state["message_category"] = category
+
+    return state
+
+
+
+def message_categorizer():
+    message_categorizer_prompt = PromptTemplate(
+            template=MESSAGE_CATEGORIZER_PROMPT,
+            input_variables=["message", "history"]
+
+    )
+    llm = ChatOpenAI(model="gpt-6-luna")
+    
+    return message_categorizer_prompt | llm.with_structured_output(CategorizerMessageOutput)
+

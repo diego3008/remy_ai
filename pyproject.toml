@@ -1,0 +1,19 @@
+[project]
+name = "remy-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "langchain-community>=0.4.2",
+    "langchain-openai>=1.7.2",
+    "langgraph>=1.2.16",
+    "langgraph-api>=0.16.1",
+    "langgraph-checkpoint>=4.3.0",
+    "langgraph-cli>=0.4.37",
+    "langgraph-prebuilt>=1.1.1",
+    "langgraph-runtime-inmem>=0.36.1",
+    "langgraph-sdk>=0.4.8",
+    "langsmith>=0.14.11",
+    "pydantic>=2.14.1",
+]

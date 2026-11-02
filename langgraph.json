@@ -1,0 +1,8 @@
+{
+    "dependencies": ["."],
+    "graphs": {
+        "main_graph": "./src/graphs/main_graph.py:main_graph"
+    },
+    "env": ".env",
+    "python_path": "."
+}
