@@ -1,0 +1,85 @@
+{
+    "restaurant": {
+        "name": "Burger MTY",
+        "idioma": "es",
+        "tipo_de_comida": "Hamburguesas y comida casual estilo americano",
+        "direccion": "Av. Ejemplo 123, Col. Centro, Monterrey, N.L.",
+        "telefono": "+52 81 0000 0000",
+        "sitio_web": "https://example.com",
+        "metodos_de_pago": [
+            "efectivo",
+            "tarjeta de débito",
+            "tarjeta de crédito",
+            "transferencia"
+        ],
+        "entrega": true
+    },
+    "faqs": [
+        {
+            "id": "faq-001",
+            "tema": "horario",
+            "pregunta": "¿Cuál es su horario de atención?",
+            "respuesta": "Estamos abiertos de lunes a jueves de 1:00 p. m. a 11:00 p. m., viernes y sábado de 1:00 p. m. a 1:00 a. m., y domingo de 1:00 p. m. a 10:00 p. m."
+        },
+        {
+            "id": "faq-002",
+            "tema": "reservaciones",
+            "pregunta": "¿Aceptan reservaciones?",
+            "respuesta": "No tomamos reservaciones para grupos de menos de 6 personas. Para grupos de 6 o más, llámenos con al menos 24 horas de anticipación."
+        },
+        {
+            "id": "faq-003",
+            "tema": "entrega",
+            "pregunta": "¿Ofrecen servicio a domicilio?",
+            "respuesta": "Sí, entregamos a través de nuestro sitio web y de las principales aplicaciones de entrega dentro de un radio de 5 km. El costo de envío es de 35 pesos y el pedido mínimo es de 150 pesos."
+        },
+        {
+            "id": "faq-004",
+            "tema": "pagos",
+            "pregunta": "¿Qué métodos de pago aceptan?",
+            "respuesta": "Aceptamos efectivo, tarjetas de débito y crédito, y transferencia bancaria. No aceptamos American Express."
+        },
+        {
+            "id": "faq-005",
+            "tema": "alergenos_y_gluten",
+            "pregunta": "¿Tienen opciones sin gluten?",
+            "respuesta": "No contamos con cocina dedicada sin gluten, por lo que puede haber contaminación cruzada. Nuestra hamburguesa vegetariana puede servirse envuelta en lechuga si la pide. Tenga en cuenta que la freidora se comparte con los productos empanizados."
+        },
+        {
+            "id": "faq-006",
+            "tema": "menu_infantil",
+            "pregunta": "¿Tienen menú infantil?",
+            "respuesta": "Sí, el menú infantil incluye una mini hamburguesa, una porción pequeña de papas fritas y una bebida."
+        },
+        {
+            "id": "faq-007",
+            "tema": "estacionamiento",
+            "pregunta": "¿Tienen estacionamiento?",
+            "respuesta": "Hay estacionamiento gratuito en la calle cerca del restaurante, y a una cuadra hay un estacionamiento de paga."
+        },
+        {
+            "id": "faq-008",
+            "tema": "eventos_privados",
+            "pregunta": "¿Puedo organizar un cumpleaños o un evento privado?",
+            "respuesta": "Sí. Contamos con un área privada para hasta 25 personas. Le pedimos que nos contacte con anticipación para reservarla. Aplica un consumo mínimo."
+        },
+        {
+            "id": "faq-009",
+            "tema": "para_llevar",
+            "pregunta": "¿Puedo ordenar con anticipación para recoger?",
+            "respuesta": "Sí, puede llamarnos o hacer su pedido a través de nuestro sitio web. Los pedidos suelen estar listos en 15 a 20 minutos."
+        },
+        {
+            "id": "faq-010",
+            "tema": "politica_de_alcohol",
+            "pregunta": "¿Sirven alcohol a menores de edad?",
+            "respuesta": "No. Solicitamos identificación oficial vigente a cualquier persona que parezca menor de 30 años antes de servir alcohol."
+        },
+        {
+            "id": "faq-011",
+            "tema": "wifi_y_mascotas",
+            "pregunta": "¿Tienen Wi-Fi o aceptan mascotas?",
+            "respuesta": "Ofrecemos Wi-Fi gratuito para nuestros clientes, y las mascotas bien comportadas son bienvenidas en nuestra terraza."
+        }
+    ]
+}
