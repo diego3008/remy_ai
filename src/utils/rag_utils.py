@@ -1,9 +1,14 @@
+import json
+from pathlib import Path
+
 import chromadb
 from chromadb import Collection
 from chromadb.utils import embedding_functions
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-CHROMA_PERSIST_DIR = "./.chroma"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CHROMA_PERSIST_DIR = str(PROJECT_ROOT / ".chroma")
+MENU_DATA_PATH = PROJECT_ROOT / "src" / "data" / "menu.json"
 DEFAULT_COLLECTION_NAME = "menu"
 EMBEDDING_MODEL_NAME = "BAAI/bge-m3"
 CHUNK_SIZE = 500
@@ -89,6 +94,47 @@ def build_context(documents: list[str]) -> str:
     return "\n\n".join(documents) if documents else "No relevant context found."
 
 
+def load_menu_documents(
+    path: Path = MENU_DATA_PATH,
+) -> tuple[list[str], list[str], list[dict]]:
+    """Read menu.json and return (documents, ids, metadatas) ready for add_documents."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+
+    documents: list[str] = []
+    ids: list[str] = []
+    metadatas: list[dict] = []
+
+    restaurant = data.get("restaurant", {})
+    if restaurant:
+        lines = [
+            f"{key}: {', '.join(value) if isinstance(value, list) else value}"
+            for key, value in restaurant.items()
+        ]
+        documents.append("Información del restaurante\n" + "\n".join(lines))
+        ids.append("restaurant")
+        metadatas.append({"source": "restaurant", "tema": "informacion_general"})
+
+    for faq in data.get("faqs", []):
+        documents.append(f"{faq['pregunta']}\n{faq['respuesta']}")
+        ids.append(faq["id"])
+        metadatas.append({"source": "faq", "tema": faq.get("tema", "")})
+
+    return documents, ids, metadatas
+
+
+def ensure_collection_populated(
+    collection: Collection, path: Path = MENU_DATA_PATH
+) -> bool:
+    """Load menu.json into the collection only if it is empty. Returns True if it ingested."""
+    if collection.count() > 0:
+        return False
+    documents, ids, metadatas = load_menu_documents(path)
+    if not documents:
+        return False
+    add_documents(collection, documents, ids, metadatas)
+    return True
+
+
 def retrieve_context(
     query_text: str,
     collection_name: str = DEFAULT_COLLECTION_NAME,
@@ -97,5 +143,6 @@ def retrieve_context(
     """End-to-end retrieval: fetch the collection, query it, and build context."""
     client = get_chroma_client()
     collection = get_or_create_collection(client, collection_name)
+    ensure_collection_populated(collection)
     documents = query_collection(collection, query_text, n_results)
     return build_context(documents)

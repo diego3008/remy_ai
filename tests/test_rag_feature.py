@@ -54,6 +54,51 @@ def test_add_documents_creates_chunk_ids():
     assert kwargs["documents"] == ["short doc"]
 
 
+def test_load_menu_documents_builds_restaurant_and_faq_docs():
+    documents, ids, metadatas = rag_utils.load_menu_documents()
+    assert ids[0] == "restaurant"
+    assert "faq-001" in ids
+    assert len(documents) == len(ids) == len(metadatas)
+    assert any("horario" in d.lower() for d in documents)
+
+
+def test_ensure_populated_ingests_when_collection_empty():
+    collection = MagicMock()
+    collection.count.return_value = 0
+    assert rag_utils.ensure_collection_populated(collection) is True
+    collection.add.assert_called_once()
+
+
+def test_ensure_populated_skips_when_collection_has_documents():
+    collection = MagicMock()
+    collection.count.return_value = 5
+    assert rag_utils.ensure_collection_populated(collection) is False
+    collection.add.assert_not_called()
+
+
+def test_retrieve_context_populates_then_queries(monkeypatch):
+    collection = MagicMock()
+    collection.count.return_value = 0
+    collection.query.return_value = {"documents": [["Abrimos a la 1pm"]]}
+    monkeypatch.setattr(rag_utils, "get_chroma_client", lambda *a, **k: MagicMock())
+    monkeypatch.setattr(rag_utils, "get_or_create_collection", lambda *a, **k: collection)
+
+    assert rag_utils.retrieve_context("horario") == "Abrimos a la 1pm"
+    collection.add.assert_called_once()
+    collection.query.assert_called_once()
+
+
+def test_retrieve_context_does_not_ingest_when_populated(monkeypatch):
+    collection = MagicMock()
+    collection.count.return_value = 11
+    collection.query.return_value = {"documents": [["x"]]}
+    monkeypatch.setattr(rag_utils, "get_chroma_client", lambda *a, **k: MagicMock())
+    monkeypatch.setattr(rag_utils, "get_or_create_collection", lambda *a, **k: collection)
+
+    rag_utils.retrieve_context("horario")
+    collection.add.assert_not_called()
+
+
 # --- tool ------------------------------------------------------------------
 
 def test_tool_delegates_to_retrieve_context(monkeypatch):
