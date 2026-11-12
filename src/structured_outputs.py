@@ -11,6 +11,7 @@ class MessageCategory(str, Enum):
     greeting = "greeting"
     customer_feedback = "customer_feedback"
     decline = "decline"
+    business_inquiry = "business_inquiry"
 
 
 class CategorizerMessageOutput(BaseModel):

@@ -28,7 +28,7 @@ Goal:
     - **customer_complaint**: Expresses dissatisfaction, reports an issue, or requests a fix for a bad experience.
     - **customer_feedback**: Shares an opinion, suggestion, or positive review of the service.
     - **greeting**: A pure greeting with no other intent or action requested (e.g., "hi", "hello", "good morning").
-
+    - **business_inquiry: The user requests for information about the restaurant menu like prices, location, available dishes, etc...**
     ## Conversation history (last 6 messages for context)
     {history}
 
