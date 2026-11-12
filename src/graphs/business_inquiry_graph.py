@@ -1,11 +1,7 @@
 from langgraph.graph import END, START, StateGraph
 
+from src.nodes.rag_answer_node import rag_answer_node
 from src.state import BusinessInquiryState
-
-
-def business_inquiry_node(state: BusinessInquiryState) -> dict:
-    # Placeholder: real inquiry handling (menu lookup / RAG) goes here.
-    return {"current_flow": "business_inquiry"}
 
 
 class BusinessInquiryGraph:
@@ -13,7 +9,7 @@ class BusinessInquiryGraph:
     def __init__(self):
         workflow = StateGraph(BusinessInquiryState)
 
-        workflow.add_node("business_inquiry", business_inquiry_node)
+        workflow.add_node("business_inquiry", rag_answer_node)
 
         workflow.add_edge(START, "business_inquiry")
         workflow.add_edge("business_inquiry", END)
