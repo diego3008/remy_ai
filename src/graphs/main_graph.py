@@ -18,12 +18,14 @@ class MainGraph:
         workflow = StateGraph(MainState)
 
         workflow.add_node("add_message", NODES["add_message"])
+        workflow.add_node("should_compact", NODES["should_compact"])
         workflow.add_node("categorize", NODES["categorize"])
         workflow.add_node("respond", NODES["respond"])
         workflow.add_node("business_inquiry", business_inquiry_graph)
 
         workflow.add_edge(START, "add_message")
-        workflow.add_edge("add_message", "categorize")
+        workflow.add_edge("add_message", "should_compact")
+        workflow.add_edge("should_compact", "categorize")
         workflow.add_conditional_edges(
             "categorize",
             route_by_category,
