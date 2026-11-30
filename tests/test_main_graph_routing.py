@@ -30,9 +30,13 @@ def test_router_keeps_declared_categories_on_respond(category):
     assert route_by_category({"message_category": category}) == "respond"
 
 
-@pytest.mark.parametrize("category", ["", None, "banana", "no message", "unrelated"])
+@pytest.mark.parametrize("category", ["", None, "banana", "no message"])
 def test_router_sends_unmatched_to_fallback(category):
     assert route_by_category({"message_category": category}) == "fallback"
+
+
+def test_router_sends_unrelated_to_fallback():
+    assert route_by_category({"message_category": "unrelated"}) == "fallback"
 
 
 def test_router_sends_missing_category_to_fallback():

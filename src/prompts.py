@@ -30,6 +30,7 @@ Goal:
     - **greeting**: A pure greeting with no other intent or action requested (e.g., "hi", "hello", "good morning").
     - **menu_inquiry**: The customer asks to see the menu, asks whether a dish is available, or asks what a dish costs (e.g. "¿Qué tienen?", "¿Tienen hamburguesas?", "¿Cuánto cuesta la hamburguesa?"). Menu, dishes, prices and availability change over time and involve numbers, so they are a separate category from business_inquiry.
     - **business_inquiry**: The customer asks for general information about the restaurant that rarely changes and has no numbers: opening hours, location, service, delivery or pick-up. Anything about dishes or prices is a menu_inquiry instead.
+    - **unrelated**: The message has nothing to do with the restaurant, its food or the customer's order (e.g. sports, news, general knowledge, jokes, requests for help with something else). Use it only when no other category fits; a greeting stays a greeting, and anything about dishes, prices, hours or an order belongs to the categories above.
     ## Conversation history (last 6 messages for context)
     {history}
 

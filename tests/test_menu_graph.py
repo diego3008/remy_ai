@@ -98,5 +98,10 @@ def test_menu_inquiry_is_a_declared_category_and_in_the_prompt():
     assert "availab" in MESSAGE_CATEGORIZER_PROMPT.lower()
 
 
+def test_unrelated_is_a_declared_category_and_in_the_prompt():
+    assert MessageCategory.unrelated.value == "unrelated"
+    assert "**unrelated**" in MESSAGE_CATEGORIZER_PROMPT
+
+
 def test_existing_nodes_are_still_registered():
     assert {"add_message", "respond", "categorize", "fetch_menu", "answer_menu", "fallback"} <= set(NODES)

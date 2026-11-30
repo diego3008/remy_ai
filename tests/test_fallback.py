@@ -36,7 +36,7 @@ def test_fallback_node_returns_the_fixed_text():
     assert result["current_flow"] == "fallback"
 
 
-@pytest.mark.parametrize("category", ["banana", "", None])
+@pytest.mark.parametrize("category", ["unrelated", "banana", "", None])
 def test_unmatched_message_gets_the_fixed_reply_and_touches_nothing(
     monkeypatch, fake_remy_api, category
 ):

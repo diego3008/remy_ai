@@ -13,6 +13,7 @@ class MessageCategory(str, Enum):
     decline = "decline"
     business_inquiry = "business_inquiry"
     menu_inquiry = "menu_inquiry"
+    unrelated = "unrelated"
 
 
 class CategorizerMessageOutput(BaseModel):

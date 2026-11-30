@@ -25,7 +25,7 @@ def route_by_category(state: MainState) -> str:
         return "menu"
     if category in RESPOND_CATEGORIES:
         return "respond"
-    return "fallback"
+    return "fallback"  # unrelated, an unknown value, "", None, or no category
 
 
 class MainGraph:
