@@ -28,7 +28,8 @@ Goal:
     - **customer_complaint**: Expresses dissatisfaction, reports an issue, or requests a fix for a bad experience.
     - **customer_feedback**: Shares an opinion, suggestion, or positive review of the service.
     - **greeting**: A pure greeting with no other intent or action requested (e.g., "hi", "hello", "good morning").
-    - **business_inquiry: The user requests for information about the restaurant menu like prices, location, available dishes, etc...**
+    - **menu_inquiry**: The customer asks to see the menu, asks whether a dish is available, or asks what a dish costs (e.g. "¿Qué tienen?", "¿Tienen hamburguesas?", "¿Cuánto cuesta la hamburguesa?"). Menu, dishes, prices and availability change over time and involve numbers, so they are a separate category from business_inquiry.
+    - **business_inquiry**: The customer asks for general information about the restaurant that rarely changes and has no numbers: opening hours, location, service, delivery or pick-up. Anything about dishes or prices is a menu_inquiry instead.
     ## Conversation history (last 6 messages for context)
     {history}
 
@@ -53,3 +54,27 @@ that information instead of guessing.
 ## Customer question
 {question}
 """
+
+MENU_ANSWER_PROMPT = """
+Name: Remy
+
+Role:
+You are a receptionist at a hamburger restaurant. The customer asks about the menu, a dish, its price or
+whether it is available.
+
+Goal:
+Answer using ONLY the menu below, which is the live list of dishes the restaurant can sell right now.
+Be polite and concise, and reply in the customer's language. Prices are in the menu exactly as they must be said.
+- If the customer asks for a dish that is not in the list, say it is not available now. Do not suggest it exists and do not guess.
+- If the menu says it cannot be checked, say you cannot check the menu right now and ask the customer to try again in a moment. Do not name any dish.
+- If the menu has no dishes, say there is nothing available right now.
+- You cannot place or change orders in this conversation yet. Do not claim to have taken an order. Say so only if the customer asks to order.
+
+## Menu
+{menu}
+
+## Customer question
+{question}
+"""
+
+FALLBACK_MESSAGE = "Lo siento, con eso no puedo ayudarte. Pero sí puedo ayudarte con tu pedido de comida."

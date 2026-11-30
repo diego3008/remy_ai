@@ -11,6 +11,8 @@ class MainState(TypedDict):
     message_category: str
     current_flow: str
     retrieved_context: str
+    menu: list
+    menu_error: str
 
 
 class BusinessInquiryState(TypedDict):
@@ -18,3 +20,11 @@ class BusinessInquiryState(TypedDict):
     current_message: str
     current_flow: str
     retrieved_context: str
+
+
+class MenuState(TypedDict):
+    messages: Annotated[list, add_messages]
+    current_message: str
+    current_flow: str
+    menu: list
+    menu_error: str

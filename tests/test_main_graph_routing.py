@@ -10,9 +10,33 @@ def test_router_sends_business_inquiry_to_subgraph():
     assert route_by_category({"message_category": "business_inquiry"}) == "business_inquiry"
 
 
-@pytest.mark.parametrize("category", ["new_order", "greeting", "decline", "", None])
-def test_router_sends_other_categories_to_respond(category):
+@pytest.mark.parametrize("category", ["menu_inquiry", "new_order"])
+def test_router_sends_menu_categories_to_menu_subgraph(category):
+    assert route_by_category({"message_category": category}) == "menu"
+
+
+@pytest.mark.parametrize(
+    "category",
+    [
+        "order_change",
+        "confirmation",
+        "decline",
+        "greeting",
+        "customer_complaint",
+        "customer_feedback",
+    ],
+)
+def test_router_keeps_declared_categories_on_respond(category):
     assert route_by_category({"message_category": category}) == "respond"
+
+
+@pytest.mark.parametrize("category", ["", None, "banana", "no message", "unrelated"])
+def test_router_sends_unmatched_to_fallback(category):
+    assert route_by_category({"message_category": category}) == "fallback"
+
+
+def test_router_sends_missing_category_to_fallback():
+    assert route_by_category({}) == "fallback"
 
 
 def test_subgraph_is_wired_into_main_graph():
@@ -22,6 +46,17 @@ def test_subgraph_is_wired_into_main_graph():
     assert ("categorize", "business_inquiry") in edges
     assert ("categorize", "respond") in edges
     assert ("business_inquiry", "__end__") in edges
+
+
+def test_menu_and_fallback_are_wired_into_main_graph():
+    graph = MainGraph().graph.get_graph()
+    assert "menu" in graph.nodes
+    assert "fallback" in graph.nodes
+    edges = {(e.source, e.target) for e in graph.edges}
+    assert ("categorize", "menu") in edges
+    assert ("menu", "__end__") in edges
+    assert ("categorize", "fallback") in edges
+    assert ("fallback", "__end__") in edges
 
 
 def _build_graph(monkeypatch, category):
@@ -57,8 +92,8 @@ def test_business_inquiry_message_runs_through_subgraph(monkeypatch):
 
 
 def test_other_message_skips_subgraph(monkeypatch):
-    graph = _build_graph(monkeypatch, "new_order")
-    result = graph.invoke({"messages": [("user", "Quiero una hamburguesa")]})
+    graph = _build_graph(monkeypatch, "greeting")
+    result = graph.invoke({"messages": [("user", "Hola")]})
 
     assert result.get("current_flow") != "business_inquiry"
     assert result["messages"][-1].content == "generic response"
