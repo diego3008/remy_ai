@@ -30,3 +30,22 @@ def test_bad_remy_api_url_names_the_variable(monkeypatch, value):
         monkeypatch.setenv("REMY_API_URL", value)
     with pytest.raises(SettingsError, match="REMY_API_URL"):
         load_settings()
+
+
+def test_country_code_defaults_to_52(monkeypatch):
+    monkeypatch.delenv("DEFAULT_COUNTRY_CODE", raising=False)
+    assert load_settings().default_country_code == "52"
+
+
+def test_country_code_can_be_set_and_may_start_with_a_plus(monkeypatch):
+    monkeypatch.setenv("DEFAULT_COUNTRY_CODE", "+1")
+    assert load_settings().default_country_code == "1"
+    monkeypatch.setenv("DEFAULT_COUNTRY_CODE", "34")
+    assert load_settings().default_country_code == "34"
+
+
+@pytest.mark.parametrize("value", ["abc", "5 2", "1234", "-52"])
+def test_bad_country_code_names_the_variable(monkeypatch, value):
+    monkeypatch.setenv("DEFAULT_COUNTRY_CODE", value)
+    with pytest.raises(SettingsError, match="DEFAULT_COUNTRY_CODE"):
+        load_settings()
