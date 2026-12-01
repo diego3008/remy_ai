@@ -13,6 +13,7 @@ class MainState(TypedDict):
     retrieved_context: str
     menu: list
     menu_error: str
+    conversation_summary: str
 
 
 class BusinessInquiryState(TypedDict):

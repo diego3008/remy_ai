@@ -40,9 +40,11 @@ class MainGraph:
         workflow.add_node("fallback", NODES["fallback"])
         workflow.add_node("business_inquiry", business_inquiry_graph)
         workflow.add_node("menu", menu_graph)
+        workflow.add_node("should_compact", NODES["should_compact"])
 
         workflow.add_edge(START, "add_message")
-        workflow.add_edge("add_message", "categorize")
+        workflow.add_edge("add_message", "should_compact")
+        workflow.add_edge("should_compact", "categorize")
         workflow.add_conditional_edges(
             "categorize",
             route_by_category,
