@@ -43,9 +43,10 @@ def test_menu_message_runs_through_menu_subgraph(monkeypatch, fake_remy_api, cat
     monkeypatch.setattr(answer_module, "ChatOpenAI", llm)
     graph = build_graph(monkeypatch, category)
 
-    result = ask(graph, "¿Qué tienen?")
+    # a known customer: a first order from an unknown customer starts the customer flow instead
+    result = ask(graph, "¿Qué tienen?", customer_id=5)
 
-    assert result["current_flow"] == "menu"
+    assert not result.get("current_flow")
     assert result["messages"][-1].content == "Hay hot cakes y huevos."
     assert "Hot cakes" in llm.prompts[0] and "55.50" in llm.prompts[0]
     assert len(fake_remy_api.requests) == 2  # menus, dishes

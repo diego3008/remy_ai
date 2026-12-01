@@ -12,7 +12,7 @@ def test_router_sends_business_inquiry_to_subgraph():
 
 @pytest.mark.parametrize("category", ["menu_inquiry", "new_order"])
 def test_router_sends_menu_categories_to_menu_subgraph(category):
-    assert route_by_category({"message_category": category}) == "menu"
+    assert route_by_category({"message_category": category, "customer_id": 5}) == "menu"
 
 
 @pytest.mark.parametrize(
@@ -43,13 +43,69 @@ def test_router_sends_missing_category_to_fallback():
     assert route_by_category({}) == "fallback"
 
 
+PENDING = {"key": "customer_name", "text": "¿A nombre de quién hago el pedido?", "attempts": 0}
+
+
+@pytest.mark.parametrize(
+    "category",
+    ["greeting", "confirmation", "decline", "new_order", "customer_feedback", "unrelated", "order_change", "", None],
+)
+def test_a_pending_question_sends_non_interrupting_replies_to_next_flow(category):
+    state = {"message_category": category, "pending_question": PENDING, "next_flow": "customer"}
+    assert route_by_category(state) == "customer"
+
+
+@pytest.mark.parametrize(
+    ("category", "route"),
+    [("menu_inquiry", "menu"), ("business_inquiry", "business_inquiry"), ("customer_complaint", "respond")],
+)
+def test_a_pending_question_does_not_capture_interrupting_categories(category, route):
+    state = {"message_category": category, "pending_question": PENDING, "next_flow": "customer"}
+    assert route_by_category(state) == route
+
+
+def test_the_interrupting_categories_are_a_named_constant():
+    from src.graphs.main_graph import INTERRUPTING_CATEGORIES
+
+    assert INTERRUPTING_CATEGORIES == {"menu_inquiry", "business_inquiry", "customer_complaint"}
+
+
+def test_a_pending_question_without_a_known_next_flow_goes_to_fallback():
+    for next_flow in ("", None, "nowhere"):
+        state = {"message_category": "greeting", "pending_question": PENDING, "next_flow": next_flow}
+        assert route_by_category(state) == "fallback"
+    assert route_by_category({"message_category": "greeting", "pending_question": PENDING}) == "fallback"
+
+
+def test_no_pending_question_means_next_flow_is_ignored():
+    state = {"message_category": "greeting", "pending_question": None, "next_flow": "customer"}
+    assert route_by_category(state) == "respond"
+
+
+def test_a_new_order_from_an_unknown_customer_starts_the_customer_flow():
+    assert route_by_category({"message_category": "new_order"}) == "customer"
+    assert route_by_category({"message_category": "new_order", "customer_id": None}) == "customer"
+
+
+def test_a_new_order_from_a_known_customer_goes_to_the_menu_as_before():
+    assert route_by_category({"message_category": "new_order", "customer_id": 5}) == "menu"
+
+
+def test_customer_flow_is_wired_into_main_graph():
+    graph = MainGraph().graph.get_graph()
+    assert "customer" in graph.nodes
+    edges = {(e.source, e.target) for e in graph.edges}
+    assert ("categorize", "customer") in edges
+    assert ("customer", "__end__") in edges
+
+
 def test_subgraph_is_wired_into_main_graph():
     graph = MainGraph().graph.get_graph()
     assert "business_inquiry" in graph.nodes
     edges = {(e.source, e.target) for e in graph.edges}
     assert ("categorize", "business_inquiry") in edges
     assert ("categorize", "respond") in edges
-    assert ("business_inquiry", "__end__") in edges
+    assert ("business_inquiry", "repeat_pending") in edges
 
 
 def test_menu_and_fallback_are_wired_into_main_graph():
@@ -58,9 +114,12 @@ def test_menu_and_fallback_are_wired_into_main_graph():
     assert "fallback" in graph.nodes
     edges = {(e.source, e.target) for e in graph.edges}
     assert ("categorize", "menu") in edges
-    assert ("menu", "__end__") in edges
+    assert ("menu", "repeat_pending") in edges
     assert ("categorize", "fallback") in edges
-    assert ("fallback", "__end__") in edges
+    assert ("fallback", "repeat_pending") in edges
+    assert ("respond", "repeat_pending") in edges
+    assert ("repeat_pending", "__end__") in edges
+    assert ("customer", "__end__") in edges  # the customer flow asks its own questions
 
 
 def _build_graph(monkeypatch, category):
@@ -89,7 +148,7 @@ def test_business_inquiry_message_runs_through_subgraph(monkeypatch):
     graph = _build_graph(monkeypatch, "business_inquiry")
     result = graph.invoke({"messages": [("user", "¿A qué hora abren?")]})
 
-    assert result["current_flow"] == "business_inquiry"
+    assert not result.get("current_flow")
     assert result["retrieved_context"] == "Horario: 9am-10pm"
     assert result["messages"][-1].content == "Abrimos a las 9am."
     assert all(m.content != "generic response" for m in result["messages"])

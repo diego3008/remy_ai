@@ -31,8 +31,9 @@ def message_categorizer_node(state: MainState):
     )
 
     try:
+        pending = (state.get("pending_question") or {}).get("text") or "None"
         result = message_categorizer().invoke(
-            {"message": body, "history": history}
+            {"message": body, "history": history, "pending": pending}
         )
         category = result.category.value
     except Exception:
@@ -48,7 +49,7 @@ def message_categorizer_node(state: MainState):
 def message_categorizer():
     message_categorizer_prompt = PromptTemplate(
             template=MESSAGE_CATEGORIZER_PROMPT,
-            input_variables=["message", "history"]
+            input_variables=["message", "history", "pending"]
 
     )
     llm = ChatOpenAI(model="gpt-6-luna")

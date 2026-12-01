@@ -1,6 +1,7 @@
 from langgraph.graph import END, START, StateGraph
 
 from src.graphs.business_inquiry_graph import business_inquiry_graph
+from src.graphs.customer_graph import customer_graph
 from src.graphs.menu_graph import menu_graph
 from src.nodes import NODES
 from src.settings import load_settings
@@ -17,8 +18,22 @@ RESPOND_CATEGORIES = {
 }
 
 
+# While the agent waits for an answer, these categories are a real question of their own: they go to
+# their usual route and the pending question is asked again afterwards. Everything else is read first
+# as the answer. The list can grow later.
+INTERRUPTING_CATEGORIES = {"menu_inquiry", "business_inquiry", "customer_complaint"}
+
+# Branches a pending question may continue in (`next_flow` must be one of them).
+FLOW_ROUTES = {"customer", "menu", "business_inquiry"}
+
+
 def route_by_category(state: MainState) -> str:
     category = state.get("message_category")
+    if state.get("pending_question") and category not in INTERRUPTING_CATEGORIES:
+        next_flow = state.get("next_flow")
+        return next_flow if next_flow in FLOW_ROUTES else "fallback"
+    if category == "new_order" and not state.get("customer_id"):
+        return "customer"  # first order of a customer the agent does not know
     if category == "business_inquiry":
         return "business_inquiry"
     if category in ("menu_inquiry", "new_order"):
@@ -30,7 +45,9 @@ def route_by_category(state: MainState) -> str:
 
 class MainGraph:
 
-    def __init__(self):
+    def __init__(self, checkpointer=None):
+        """`checkpointer` is for tests that run several turns on one thread. The LangGraph server
+        supplies its own, so the module-level `main_graph` is built without one."""
 
         workflow = StateGraph(MainState)
 
@@ -40,7 +57,9 @@ class MainGraph:
         workflow.add_node("fallback", NODES["fallback"])
         workflow.add_node("business_inquiry", business_inquiry_graph)
         workflow.add_node("menu", menu_graph)
+        workflow.add_node("customer", customer_graph)
         workflow.add_node("should_compact", NODES["should_compact"])
+        workflow.add_node("repeat_pending", NODES["repeat_pending"])
 
         workflow.add_edge(START, "add_message")
         workflow.add_edge("add_message", "should_compact")
@@ -51,16 +70,21 @@ class MainGraph:
             {
                 "business_inquiry": "business_inquiry",
                 "menu": "menu",
+                "customer": "customer",
                 "respond": "respond",
                 "fallback": "fallback",
             },
         )
-        workflow.add_edge("business_inquiry", END)
-        workflow.add_edge("menu", END)
-        workflow.add_edge("respond", END)
-        workflow.add_edge("fallback", END)
+        # The flows that answer a question of their own go through repeat_pending, which adds the
+        # question the agent is still waiting on. The customer flow asks its own questions.
+        workflow.add_edge("business_inquiry", "repeat_pending")
+        workflow.add_edge("menu", "repeat_pending")
+        workflow.add_edge("respond", "repeat_pending")
+        workflow.add_edge("fallback", "repeat_pending")
+        workflow.add_edge("repeat_pending", END)
+        workflow.add_edge("customer", END)
 
-        self.graph = workflow.compile()
+        self.graph = workflow.compile(checkpointer=checkpointer)
 
 
 load_settings()  # fail at startup if REMY_API_URL or BUSINESS_ID is missing or invalid

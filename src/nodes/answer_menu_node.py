@@ -35,4 +35,4 @@ async def answer_menu_node(state: MenuState) -> dict:
     menu_text = format_menu(state.get("menu", []), state.get("menu_error", ""))
     answer = await (prompt | llm).ainvoke({"menu": menu_text, "question": str(question)})
 
-    return {"messages": [answer], "current_flow": "menu"}
+    return {"messages": [answer]}

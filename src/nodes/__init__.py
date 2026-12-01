@@ -7,6 +7,13 @@ from src.nodes.fetch_menu_node import fetch_menu_node
 from src.nodes.respond_node import respond_node
 from src.nodes.message_categorizer import message_categorizer_node
 from src.nodes.compact_context import compact_context_node
+from src.nodes.repeat_pending_node import repeat_pending_node
+from src.nodes.customer_nodes import (
+    ask_next_question_node,
+    find_or_create_customer_node,
+    read_answer_node,
+    repeat_question_node,
+)
 
 NODES = {
     "add_message": add_message_node,
@@ -16,4 +23,9 @@ NODES = {
     "answer_menu": answer_menu_node,
     "should_compact": compact_context_node,
     "fallback": fallback_node,
+    "repeat_pending": repeat_pending_node,
+    "customer_read_answer": read_answer_node,
+    "customer_ask_next_question": ask_next_question_node,
+    "customer_repeat_question": repeat_question_node,
+    "customer_find_or_create": find_or_create_customer_node,
 }

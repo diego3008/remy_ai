@@ -14,6 +14,10 @@ class MainState(TypedDict):
     menu: list
     menu_error: str
     conversation_summary: str
+    pending_question: dict | None
+    next_flow: str
+    customer_draft: dict
+    customer_id: int | None
 
 
 class BusinessInquiryState(TypedDict):
@@ -29,3 +33,13 @@ class MenuState(TypedDict):
     current_flow: str
     menu: list
     menu_error: str
+
+
+class CustomerState(TypedDict):
+    messages: Annotated[list, add_messages]
+    current_flow: str
+    pending_question: dict | None
+    next_flow: str
+    customer_draft: dict
+    customer_id: int | None
+    answer_ok: bool | None  # internal: did the last reply answer the pending question?

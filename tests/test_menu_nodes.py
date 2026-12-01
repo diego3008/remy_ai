@@ -111,7 +111,7 @@ def test_answer_prompt_has_dishes_and_prices_as_received(monkeypatch):
     assert "55.50" in prompt and "1250.00" in prompt
     assert "¿Qué hay de desayunar?" in prompt
     assert result["messages"][0].content == "Tenemos hot cakes."
-    assert result["current_flow"] == "menu"
+    assert "current_flow" not in result  # a one-shot flow leaves the flow in progress alone
 
 
 def test_answer_prompt_tells_the_model_the_not_available_rule():

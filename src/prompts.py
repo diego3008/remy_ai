@@ -31,6 +31,10 @@ Goal:
     - **menu_inquiry**: The customer asks to see the menu, asks whether a dish is available, or asks what a dish costs (e.g. "¿Qué tienen?", "¿Tienen hamburguesas?", "¿Cuánto cuesta la hamburguesa?"). Menu, dishes, prices and availability change over time and involve numbers, so they are a separate category from business_inquiry.
     - **business_inquiry**: The customer asks for general information about the restaurant that rarely changes and has no numbers: opening hours, location, service, delivery or pick-up. Anything about dishes or prices is a menu_inquiry instead.
     - **unrelated**: The message has nothing to do with the restaurant, its food or the customer's order (e.g. sports, news, general knowledge, jokes, requests for help with something else). Use it only when no other category fits; a greeting stays a greeting, and anything about dishes, prices, hours or an order belongs to the categories above.
+    ## Question the agent just asked and is waiting for the customer to answer ("None" when there is none)
+    {pending}
+    When there is one, a short reply such as a name, a phone number, a yes or a no is the answer to it. Classify it by what the customer says, but do not call it unrelated just because it answers that question.
+
     ## Conversation history (last 6 messages for context)
     {history}
 
@@ -79,3 +83,28 @@ Be polite and concise, and reply in the customer's language. Prices are in the m
 """
 
 FALLBACK_MESSAGE = "Lo siento, con eso no puedo ayudarte. Pero sí puedo ayudarte con tu pedido de comida."
+
+
+# Customer capture flow. All wording below is proposed and waits for Diego's approval.
+ASK_NAME_MESSAGE = "¿A nombre de quién hago el pedido?"
+ASK_PHONE_MESSAGE = "¿Me das tu teléfono?"
+NAME_NOT_UNDERSTOOD_MESSAGE = "No alcancé a entender tu nombre. " + ASK_NAME_MESSAGE
+INVALID_PHONE_MESSAGE = "Ese número no parece completo. ¿Me lo das con 10 dígitos?"
+CUSTOMER_CREATED_MESSAGE = "Gracias, {name}, ya quedaste registrado. ¿Qué te gustaría ordenar?"
+PHONE_ALREADY_REGISTERED_MESSAGE = "Ese número ya estaba registrado, así que seguimos con tu pedido."
+RETRY_SAVE_QUESTION = "¿Lo intentamos de nuevo?"
+SAVE_FAILED_MESSAGE = "Lo siento, no pude guardar tus datos en este momento. " + RETRY_SAVE_QUESTION
+GIVE_UP_MESSAGE = "No pude completar tu registro. Cuando quieras retomamos tu pedido."
+
+EXTRACT_NAME_PROMPT = """
+Role:
+You read one message from a restaurant customer who was just asked for the name the order is for.
+
+Goal:
+Return the name the customer gives (a first name or a full name, as written, without greetings or
+extra words). Return null when the message does not give a name, for example a yes or no, a question,
+a number, or a request for something else.
+
+## Message
+{message}
+"""

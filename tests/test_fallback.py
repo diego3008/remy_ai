@@ -33,7 +33,7 @@ def test_fallback_node_returns_the_fixed_text():
     result = fallback_node({"messages": [HumanMessage(content="¿quién ganó el partido?")]})
     assert isinstance(result["messages"][0], AIMessage)
     assert result["messages"][0].content == FALLBACK_MESSAGE
-    assert result["current_flow"] == "fallback"
+    assert "current_flow" not in result
 
 
 @pytest.mark.parametrize("category", ["unrelated", "banana", "", None])
@@ -48,7 +48,7 @@ def test_unmatched_message_gets_the_fixed_reply_and_touches_nothing(
     result = asyncio.run(graph.ainvoke({"messages": [("user", "¿quién ganó el partido?")]}))
 
     assert result["messages"][-1].content == EXPECTED
-    assert result["current_flow"] == "fallback"
+    assert not result.get("current_flow")
     assert fake_remy_api.requests == []
 
 

@@ -32,5 +32,4 @@ def rag_answer_node(state: BusinessInquiryState) -> dict:
     return {
         "messages": [answer],
         "retrieved_context": context,
-        "current_flow": "business_inquiry",
     }
