@@ -85,12 +85,12 @@ Be polite and concise, and reply in the customer's language. Prices are in the m
 FALLBACK_MESSAGE = "Lo siento, con eso no puedo ayudarte. Pero sí puedo ayudarte con tu pedido de comida."
 
 
-# Customer capture flow. All wording below is proposed and waits for Diego's approval.
+# Customer capture flow. Wording approved by Diego (2026-11-30), with no closing question after the registration.
 ASK_NAME_MESSAGE = "¿A nombre de quién hago el pedido?"
 ASK_PHONE_MESSAGE = "¿Me das tu teléfono?"
 NAME_NOT_UNDERSTOOD_MESSAGE = "No alcancé a entender tu nombre. " + ASK_NAME_MESSAGE
 INVALID_PHONE_MESSAGE = "Ese número no parece completo. ¿Me lo das con 10 dígitos?"
-CUSTOMER_CREATED_MESSAGE = "Gracias, {name}, ya quedaste registrado. ¿Qué te gustaría ordenar?"
+CUSTOMER_CREATED_MESSAGE = "Gracias, {name}, ya quedaste registrado."
 PHONE_ALREADY_REGISTERED_MESSAGE = "Ese número ya estaba registrado, así que seguimos con tu pedido."
 RETRY_SAVE_QUESTION = "¿Lo intentamos de nuevo?"
 SAVE_FAILED_MESSAGE = "Lo siento, no pude guardar tus datos en este momento. " + RETRY_SAVE_QUESTION

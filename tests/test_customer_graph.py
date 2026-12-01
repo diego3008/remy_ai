@@ -286,7 +286,7 @@ def test_the_default_country_code_setting_is_used(app, fake_remy_api, monkeypatc
     assert fake_remy_api.customers[0]["phone"] == "+15551234567"
 
 
-def test_messages_are_registered_with_wording_pending_approval():
+def test_messages_are_registered():
     for name in (
         "ASK_NAME_MESSAGE",
         "ASK_PHONE_MESSAGE",
@@ -300,3 +300,9 @@ def test_messages_are_registered_with_wording_pending_approval():
         assert isinstance(getattr(prompts, name), str) and getattr(prompts, name)
     assert "{name}" in prompts.CUSTOMER_CREATED_MESSAGE
     assert prompts.ASK_NAME_MESSAGE in prompts.NAME_NOT_UNDERSTOOD_MESSAGE
+
+
+def test_the_created_message_has_no_closing_question():
+    # Diego approved the wording without the "¿Qué te gustaría ordenar?" line: orders cannot be taken yet.
+    assert prompts.CUSTOMER_CREATED_MESSAGE == "Gracias, {name}, ya quedaste registrado."
+    assert "?" not in prompts.CUSTOMER_CREATED_MESSAGE
