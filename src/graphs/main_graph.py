@@ -7,9 +7,9 @@ from src.nodes import NODES
 from src.settings import load_settings
 from src.state import MainState
 
-# Declared categories that act on an order. There is no order flow yet, so they get a fixed reply:
-# a model here claimed that orders were confirmed, changed or cancelled.
-ORDER_ACTION_CATEGORIES = {"order_change", "confirmation"}
+# Declared categories that act on an order or ask about one. There is no order flow yet, so they get a
+# fixed reply: models here claimed that orders were changed, or sent customers to an app to track them.
+FIXED_ORDER_CATEGORIES = {"order_change", "confirmation", "order_inquiry"}
 
 # Declared categories that get a generic LLM reply. Everything outside the declared set goes to fallback.
 RESPOND_CATEGORIES = {
@@ -23,7 +23,7 @@ RESPOND_CATEGORIES = {
 # While the agent waits for an answer, these categories are a real question of their own: they go to
 # their usual route and the pending question is asked again afterwards. Everything else is read first
 # as the answer. The list can grow later.
-INTERRUPTING_CATEGORIES = {"menu_inquiry", "business_inquiry", "customer_complaint"}
+INTERRUPTING_CATEGORIES = {"menu_inquiry", "business_inquiry", "customer_complaint", "order_inquiry"}
 
 # Branches a pending question may continue in (`next_flow` must be one of them).
 FLOW_ROUTES = {"customer", "menu", "business_inquiry"}
@@ -40,7 +40,7 @@ def route_by_category(state: MainState) -> str:
         return "business_inquiry"
     if category in ("menu_inquiry", "new_order"):
         return "menu"
-    if category in ORDER_ACTION_CATEGORIES:
+    if category in FIXED_ORDER_CATEGORIES:
         return "order_unavailable"
     if category in RESPOND_CATEGORIES:
         return "respond"

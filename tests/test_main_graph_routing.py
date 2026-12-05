@@ -62,7 +62,12 @@ def test_a_pending_question_sends_non_interrupting_replies_to_next_flow(category
 
 @pytest.mark.parametrize(
     ("category", "route"),
-    [("menu_inquiry", "menu"), ("business_inquiry", "business_inquiry"), ("customer_complaint", "respond")],
+    [
+        ("menu_inquiry", "menu"),
+        ("business_inquiry", "business_inquiry"),
+        ("customer_complaint", "respond"),
+        ("order_inquiry", "order_unavailable"),
+    ],
 )
 def test_a_pending_question_does_not_capture_interrupting_categories(category, route):
     state = {"message_category": category, "pending_question": PENDING, "next_flow": "customer"}
@@ -72,7 +77,12 @@ def test_a_pending_question_does_not_capture_interrupting_categories(category, r
 def test_the_interrupting_categories_are_a_named_constant():
     from src.graphs.main_graph import INTERRUPTING_CATEGORIES
 
-    assert INTERRUPTING_CATEGORIES == {"menu_inquiry", "business_inquiry", "customer_complaint"}
+    assert INTERRUPTING_CATEGORIES == {
+        "menu_inquiry",
+        "business_inquiry",
+        "customer_complaint",
+        "order_inquiry",
+    }
 
 
 def test_a_pending_question_without_a_known_next_flow_goes_to_fallback():
@@ -137,7 +147,7 @@ def test_order_actions_get_the_fixed_reply_without_a_model_call(monkeypatch, cat
     graph = MainGraph().graph
     result = graph.invoke({"messages": [("user", "sí, confirmo")]})
 
-    assert result["messages"][-1].content == "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí."
+    assert result["messages"][-1].content == "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado."
     assert sum(isinstance(m, AIMessage) for m in result["messages"]) == 1
     edges = {(e.source, e.target) for e in graph.get_graph().edges}
     assert ("order_unavailable", "repeat_pending") in edges
@@ -199,3 +209,36 @@ def test_the_categorizer_is_told_a_cancellation_is_an_order_change():
     from src.prompts import MESSAGE_CATEGORIZER_PROMPT
 
     assert "is also order_change, never decline" in MESSAGE_CATEGORIZER_PROMPT
+
+
+def test_order_inquiry_is_a_declared_category_and_in_the_prompt():
+    from src.prompts import MESSAGE_CATEGORIZER_PROMPT
+    from src.structured_outputs import MessageCategory
+
+    assert MessageCategory.order_inquiry.value == "order_inquiry"
+    assert "**order_inquiry**" in MESSAGE_CATEGORIZER_PROMPT
+
+
+@pytest.mark.parametrize(
+    ("last_order", "expected"),
+    [
+        (None, "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado."),
+        ("1 doble queso", "Tu pedido ya quedó registrado. Desde aquí no puedo cambiarlo, cancelarlo ni consultar su estado."),
+    ],
+)
+def test_an_order_status_question_gets_a_fixed_reply_without_any_model(monkeypatch, last_order, expected):
+    def no_model(*args, **kwargs):
+        raise AssertionError("no model may answer a status question")
+
+    monkeypatch.setattr(rag_node_module, "retrieve_context", no_model)
+    monkeypatch.setattr(rag_node_module, "ChatOpenAI", no_model)
+    graph = _build_graph(monkeypatch, "order_inquiry")
+    monkeypatch.setitem(NODES, "respond", no_model)
+    graph = MainGraph().graph
+    state = {"messages": [("user", "¿ya viene mi pedido?")]}
+    if last_order:
+        state["last_order"] = last_order
+
+    result = graph.invoke(state)
+
+    assert result["messages"][-1].content == expected

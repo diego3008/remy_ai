@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 class MessageCategory(str, Enum):
     new_order = "new_order"
     order_change = "order_change"
+    order_inquiry = "order_inquiry"
     confirmation = "confirmation"
     customer_complaint = "customer_complaint"
     greeting = "greeting"

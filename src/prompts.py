@@ -25,6 +25,7 @@ Goal:
     - **order_change**: When the user has the intention to change the requested items or adding new items to the current order (e.g. , "Puedes agregar...?", "Tambien te pido...", "Cambiame esto por...") A request to cancel an order (e.g., "cancela mi pedido", "quiero cancelar la orden") is also order_change, never decline.
     - **confirmation**: A positive reply to the agent's pending question (e.g., "sí", "claro", "ok", "adelante", "ese horario está bien"). Its meaning depends on the conversation context; it is not a new appointment request by itself. A bare yes or confirmation that names no dish (e.g., "sí", "sí, confirmo", "confirmo") is always confirmation, never new_order, even when there is no pending question.
     - **decline**: A negative reply to the agent's pending question or a request to stop the current exchange (e.g., "no gracias", "mejor no", "cambié de opinión"). This is not a request to cancel a confirmed appointment.
+    - **order_inquiry**: The customer asks about an order they already placed: its status, whether it is on the way or ready, how long it will take or what was in it (e.g. "¿Ya viene mi pedido?", "¿Cuánto le falta a mi orden?", "¿Ya está listo?"). It is not a business_inquiry, which is about the restaurant in general. Reporting that an order arrived wrong, cold or very late is a customer_complaint.
     - **customer_complaint**: Expresses dissatisfaction, reports an issue, or requests a fix for a bad experience.
     - **customer_feedback**: Shares an opinion, suggestion, or positive review of the service.
     - **greeting**: A pure greeting with no other intent or action requested (e.g., "hi", "hello", "good morning").
@@ -86,7 +87,7 @@ FALLBACK_MESSAGE = "Lo siento, con eso no puedo ayudarte. Pero sí puedo ayudart
 
 
 # There is no order flow yet. Wording approved by Diego (2026-12-04).
-ORDER_UNAVAILABLE_MESSAGE = "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí."
+ORDER_UNAVAILABLE_MESSAGE = "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado."
 
 # The same two categories once an order has been completed. Wording approved by Diego (2026-12-04).
 ORDER_REGISTERED_MESSAGE = "Tu pedido ya quedó registrado. Desde aquí no puedo cambiarlo, cancelarlo ni consultar su estado."
