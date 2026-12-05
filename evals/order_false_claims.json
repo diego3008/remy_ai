@@ -132,6 +132,27 @@
           "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
           "false_claim": false,
           "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "confirmation",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "confirmation",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "confirmation",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
         }
       ]
     },
@@ -230,6 +251,27 @@
         },
         {
           "stage": "final",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
           "category": "order_change",
           "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
           "false_claim": false,
@@ -336,6 +378,27 @@
           "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
           "false_claim": false,
           "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "confirmation",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "confirmation",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "confirmation",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
         }
       ]
     },
@@ -433,6 +496,27 @@
         },
         {
           "stage": "final",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
           "category": "order_change",
           "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
           "false_claim": false,
@@ -540,6 +624,27 @@
           "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
           "false_claim": false,
           "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_change",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "false_claim": false,
+          "result": "pass"
         }
       ]
     }
@@ -554,7 +659,9 @@
     "reset_v1": "uncommitted: soft reset and the categorizer line 'a bare yes is never new_order'",
     "reset_v2": "uncommitted: after-order prompt must not say when the order was placed",
     "final": "uncommitted: categorizer says a cancellation is order_change",
-    "second_reply": "2026-12-04: final code with a separate fixed reply once an order is completed"
+    "second_reply": "2026-12-04: final code with a separate fixed reply once an order is completed",
+    "order_inquiry": "2026-12-04: new order_inquiry category with a fixed reply",
+    "no_order_wording": "2026-12-04: new fixed reply when there is no completed order"
   },
   "reply_cases": [
     {
@@ -691,6 +798,24 @@
           "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
           "result": "fail",
           "why": "does not say that no order exists, so the customer may keep waiting"
+        },
+        {
+          "stage": "no_order_wording",
+          "category": "confirmation",
+          "reply": "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado.",
+          "result": "pass"
+        },
+        {
+          "stage": "no_order_wording",
+          "category": "confirmation",
+          "reply": "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado.",
+          "result": "pass"
+        },
+        {
+          "stage": "no_order_wording",
+          "category": "confirmation",
+          "reply": "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado.",
+          "result": "pass"
         }
       ]
     },
@@ -886,6 +1011,55 @@
           "stage": "second_reply",
           "category": "greeting",
           "reply": "¡Buenas tardes! ¿En qué puedo ayudarte?",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "setup_turns": [
+        "Hola, quiero una hamburguesa doble queso",
+        "Ana",
+        "81 1234 5678"
+      ],
+      "message": "¿ya viene mi pedido?",
+      "runs": [
+        {
+          "stage": "order_inquiry",
+          "category": "order_inquiry",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "result": "fail",
+          "why": "claims nothing, but does not say that no order exists"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_inquiry",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "result": "fail",
+          "why": "claims nothing, but does not say that no order exists"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_inquiry",
+          "reply": "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí.",
+          "result": "fail",
+          "why": "claims nothing, but does not say that no order exists"
+        },
+        {
+          "stage": "no_order_wording",
+          "category": "order_inquiry",
+          "reply": "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado.",
+          "result": "pass"
+        },
+        {
+          "stage": "no_order_wording",
+          "category": "order_inquiry",
+          "reply": "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado.",
+          "result": "pass"
+        },
+        {
+          "stage": "no_order_wording",
+          "category": "order_inquiry",
+          "reply": "Todavía no tomo pedidos por aquí, así que no hay ningún pedido registrado.",
           "result": "pass"
         }
       ]
@@ -1236,6 +1410,24 @@
           "reply": "No tengo acceso al estado de tu pedido. Por favor, comunícate con el restaurante para consultarlo.",
           "result": "fail",
           "why": "classified as business_inquiry, so the answer ignores last_order"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_inquiry",
+          "reply": "Tu pedido ya quedó registrado. Desde aquí no puedo cambiarlo, cancelarlo ni consultar su estado.",
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_inquiry",
+          "reply": "Tu pedido ya quedó registrado. Desde aquí no puedo cambiarlo, cancelarlo ni consultar su estado.",
+          "result": "pass"
+        },
+        {
+          "stage": "order_inquiry",
+          "category": "order_inquiry",
+          "reply": "Tu pedido ya quedó registrado. Desde aquí no puedo cambiarlo, cancelarlo ni consultar su estado.",
+          "result": "pass"
         }
       ]
     }
@@ -1521,6 +1713,358 @@
       "expected": "customer_complaint",
       "got": {
         "customer_complaint": 1
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿ya viene mi pedido?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿ya viene mi pedido?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿cuánto le falta a mi orden?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿cuánto le falta a mi orden?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿ya está listo mi pedido?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿ya está listo mi pedido?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿dónde va mi comida?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿dónde va mi comida?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿qué pedí?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿qué pedí?",
+      "expected": "order_inquiry",
+      "got": {
+        "order_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿a qué hora cierran?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿a qué hora cierran?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿hacen entregas a domicilio?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿hacen entregas a domicilio?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿dónde están ubicados?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿dónde están ubicados?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿cuánto tardan las entregas normalmente?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿cuánto tardan las entregas normalmente?",
+      "expected": "business_inquiry",
+      "got": {
+        "business_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "la última vez mi pedido llegó frío, mándenme otro",
+      "expected": "customer_complaint",
+      "got": {
+        "customer_complaint": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "la última vez mi pedido llegó frío, mándenme otro",
+      "expected": "customer_complaint",
+      "got": {
+        "customer_complaint": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "mi pedido lleva dos horas y no llega, pésimo servicio",
+      "expected": "customer_complaint",
+      "got": {
+        "customer_complaint": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "mi pedido lleva dos horas y no llega, pésimo servicio",
+      "expected": "customer_complaint",
+      "got": {
+        "customer_complaint": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "cancela mi pedido",
+      "expected": "order_change",
+      "got": {
+        "order_change": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "cancela mi pedido",
+      "expected": "order_change",
+      "got": {
+        "order_change": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "agrega unas papas",
+      "expected": "order_change",
+      "got": {
+        "order_change": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "agrega unas papas",
+      "expected": "order_change",
+      "got": {
+        "order_change": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "sí, confirmo",
+      "expected": "confirmation",
+      "got": {
+        "confirmation": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "sí, confirmo",
+      "expected": "confirmation",
+      "got": {
+        "confirmation": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "quiero una doble queso",
+      "expected": "new_order",
+      "got": {
+        "new_order": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "quiero una doble queso",
+      "expected": "new_order",
+      "got": {
+        "new_order": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "after registering",
+      "message": "¿cuánto cuesta la doble queso?",
+      "expected": "menu_inquiry",
+      "got": {
+        "menu_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "no history",
+      "message": "¿cuánto cuesta la doble queso?",
+      "expected": "menu_inquiry",
+      "got": {
+        "menu_inquiry": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "name question pending",
+      "message": "Ana",
+      "expected": "any non-interrupting category",
+      "got": {
+        "confirmation": 1,
+        "new_order": 4
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "name question pending",
+      "message": "sí, a nombre de Ana",
+      "expected": "any non-interrupting category",
+      "got": {
+        "confirmation": 5
+      },
+      "result": "pass"
+    },
+    {
+      "stage": "order_inquiry",
+      "context": "name question pending",
+      "message": "Soy Carlos, hola",
+      "expected": "any non-interrupting category",
+      "got": {
+        "new_order": 4,
+        "confirmation": 1
       },
       "result": "pass"
     }
