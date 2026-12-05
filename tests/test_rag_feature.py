@@ -118,7 +118,7 @@ def test_node_answers_using_retrieved_context(monkeypatch):
     )
 
     assert result["retrieved_context"] == "Burger: $10"
-    assert result["current_flow"] == "business_inquiry"
+    assert "current_flow" not in result  # a one-shot flow leaves the flow in progress alone
     assert result["messages"][0].content == "Our burger costs $10."
     assert "Burger: $10" in FakeLLM.last_prompt
     assert "How much is the burger?" in FakeLLM.last_prompt
