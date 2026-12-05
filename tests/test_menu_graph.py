@@ -7,7 +7,7 @@ from langchain_core.messages import AIMessage
 from src.graphs.main_graph import MainGraph
 from src.nodes import NODES
 from src.nodes import rag_answer_node as rag_module
-from src.prompts import MESSAGE_CATEGORIZER_PROMPT
+from src.prompts import MESSAGE_CATEGORIZER_PROMPT, ORDER_UNAVAILABLE_MESSAGE
 from src.structured_outputs import MessageCategory
 from tests.fakes import dish, make_recording_llm, menu
 
@@ -89,7 +89,9 @@ def test_other_declared_categories_make_no_remy_api_call(monkeypatch, fake_remy_
     graph = build_graph(monkeypatch, category)
     result = ask(graph, "ok")
 
-    assert result["messages"][-1].content == "generic response"
+    order_action = category in ("order_change", "confirmation")
+    expected = ORDER_UNAVAILABLE_MESSAGE if order_action else "generic response"
+    assert result["messages"][-1].content == expected
     assert fake_remy_api.requests == []
 
 

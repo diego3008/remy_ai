@@ -18,8 +18,6 @@ def test_router_sends_menu_categories_to_menu_subgraph(category):
 @pytest.mark.parametrize(
     "category",
     [
-        "order_change",
-        "confirmation",
         "decline",
         "greeting",
         "customer_complaint",
@@ -28,6 +26,13 @@ def test_router_sends_menu_categories_to_menu_subgraph(category):
 )
 def test_router_keeps_declared_categories_on_respond(category):
     assert route_by_category({"message_category": category}) == "respond"
+
+
+@pytest.mark.parametrize("category", ["order_change", "confirmation"])
+def test_router_answers_order_actions_with_the_unavailable_node(category):
+    # The order flow does not exist yet, so no model may answer these: it claimed orders were confirmed.
+    assert route_by_category({"message_category": category}) == "order_unavailable"
+    assert route_by_category({"message_category": category, "customer_id": 5}) == "order_unavailable"
 
 
 @pytest.mark.parametrize("category", ["", None, "banana", "no message"])
@@ -122,6 +127,22 @@ def test_menu_and_fallback_are_wired_into_main_graph():
     assert ("customer", "__end__") in edges  # the customer flow asks its own questions
 
 
+@pytest.mark.parametrize("category", ["order_change", "confirmation"])
+def test_order_actions_get_the_fixed_reply_without_a_model_call(monkeypatch, category):
+    def no_model(state):
+        raise AssertionError("respond must not run")
+
+    graph = _build_graph(monkeypatch, category)
+    monkeypatch.setitem(NODES, "respond", no_model)
+    graph = MainGraph().graph
+    result = graph.invoke({"messages": [("user", "sí, confirmo")]})
+
+    assert result["messages"][-1].content == "Todavía no puedo confirmar, cambiar ni cancelar pedidos por aquí."
+    assert sum(isinstance(m, AIMessage) for m in result["messages"]) == 1
+    edges = {(e.source, e.target) for e in graph.get_graph().edges}
+    assert ("order_unavailable", "repeat_pending") in edges
+
+
 def _build_graph(monkeypatch, category):
     def fake_categorize(state):
         return {"message_category": category}
@@ -160,3 +181,21 @@ def test_other_message_skips_subgraph(monkeypatch):
 
     assert result.get("current_flow") != "business_inquiry"
     assert result["messages"][-1].content == "generic response"
+
+
+def test_the_reset_runs_before_anything_reads_the_history():
+    edges = {(e.source, e.target) for e in MainGraph().graph.get_graph().edges}
+    assert ("add_message", "soft_reset") in edges
+    assert ("soft_reset", "should_compact") in edges
+
+
+def test_the_categorizer_is_told_a_bare_yes_is_never_a_new_order():
+    from src.prompts import MESSAGE_CATEGORIZER_PROMPT
+
+    assert "always confirmation, never new_order" in MESSAGE_CATEGORIZER_PROMPT
+
+
+def test_the_categorizer_is_told_a_cancellation_is_an_order_change():
+    from src.prompts import MESSAGE_CATEGORIZER_PROMPT
+
+    assert "is also order_change, never decline" in MESSAGE_CATEGORIZER_PROMPT

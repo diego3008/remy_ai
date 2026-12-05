@@ -18,6 +18,8 @@ class MainState(TypedDict):
     next_flow: str
     customer_draft: dict
     customer_id: int | None
+    order_completed: bool  # set by the order flow; soft_reset acts on the next message
+    last_order: str  # what was ordered and when; survives the reset
 
 
 class BusinessInquiryState(TypedDict):

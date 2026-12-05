@@ -125,7 +125,8 @@ def test_main_graph_runs_compaction_on_every_new_message():
     graph = MainGraph().graph.get_graph()
     assert "should_compact" in graph.nodes
     edges = {(e.source, e.target) for e in graph.edges}
-    assert ("add_message", "should_compact") in edges
+    assert ("add_message", "soft_reset") in edges
+    assert ("soft_reset", "should_compact") in edges
     assert ("should_compact", "categorize") in edges
     assert ("add_message", "categorize") not in edges
 

@@ -7,10 +7,12 @@ from src.nodes import NODES
 from src.settings import load_settings
 from src.state import MainState
 
+# Declared categories that act on an order. There is no order flow yet, so they get a fixed reply:
+# a model here claimed that orders were confirmed, changed or cancelled.
+ORDER_ACTION_CATEGORIES = {"order_change", "confirmation"}
+
 # Declared categories that get a generic LLM reply. Everything outside the declared set goes to fallback.
 RESPOND_CATEGORIES = {
-    "order_change",
-    "confirmation",
     "decline",
     "greeting",
     "customer_complaint",
@@ -38,6 +40,8 @@ def route_by_category(state: MainState) -> str:
         return "business_inquiry"
     if category in ("menu_inquiry", "new_order"):
         return "menu"
+    if category in ORDER_ACTION_CATEGORIES:
+        return "order_unavailable"
     if category in RESPOND_CATEGORIES:
         return "respond"
     return "fallback"  # unrelated, an unknown value, "", None, or no category
@@ -55,14 +59,17 @@ class MainGraph:
         workflow.add_node("categorize", NODES["categorize"])
         workflow.add_node("respond", NODES["respond"])
         workflow.add_node("fallback", NODES["fallback"])
+        workflow.add_node("order_unavailable", NODES["order_unavailable"])
         workflow.add_node("business_inquiry", business_inquiry_graph)
         workflow.add_node("menu", menu_graph)
         workflow.add_node("customer", customer_graph)
         workflow.add_node("should_compact", NODES["should_compact"])
+        workflow.add_node("soft_reset", NODES["soft_reset"])
         workflow.add_node("repeat_pending", NODES["repeat_pending"])
 
         workflow.add_edge(START, "add_message")
-        workflow.add_edge("add_message", "should_compact")
+        workflow.add_edge("add_message", "soft_reset")
+        workflow.add_edge("soft_reset", "should_compact")
         workflow.add_edge("should_compact", "categorize")
         workflow.add_conditional_edges(
             "categorize",
@@ -73,6 +80,7 @@ class MainGraph:
                 "customer": "customer",
                 "respond": "respond",
                 "fallback": "fallback",
+                "order_unavailable": "order_unavailable",
             },
         )
         # The flows that answer a question of their own go through repeat_pending, which adds the
@@ -81,6 +89,7 @@ class MainGraph:
         workflow.add_edge("menu", "repeat_pending")
         workflow.add_edge("respond", "repeat_pending")
         workflow.add_edge("fallback", "repeat_pending")
+        workflow.add_edge("order_unavailable", "repeat_pending")
         workflow.add_edge("repeat_pending", END)
         workflow.add_edge("customer", END)
 
